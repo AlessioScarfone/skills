@@ -2,6 +2,21 @@
 
 Skills for AI-assisted - [Agent Skills Documentation](https://agentskills.io)
 
+## Installation
+
+Install skills from this repo with [npx skills](https://github.com/vercel-labs/skills):
+
+```bash
+# List the skills available in this repo
+npx skills add AlessioScarfone/skills --list
+
+# Install all skills
+npx skills add AlessioScarfone/skills
+
+# Install a single skill (e.g. code-review)
+npx skills add AlessioScarfone/skills --skill code-review
+```
+
 
 ## Available Skills
 
