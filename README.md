@@ -24,6 +24,7 @@ npx skills add AlessioScarfone/skills --skill code-review
 |-------|-------------|
 | `code-review` | Reviews local changes or diffs for bugs, security vulnerabilities, and code quality issues, reporting only verified, high-impact findings with confidence scoring. |
 | `create-agents-md` | Generate an AGENTS.md file for a repository |
+| `fix-ai-writing` | Detects and fixes common signs of AI-generated writing (inflated significance, AI vocabulary, negative parallelisms, chatbot leftovers, placeholders, citation artifacts, formatting tics) based on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). Produces a findings report and an optional rewrite. ⚠️ **English text only.** |
 | `skill-creator` | Authors and structures professional-grade agent skills following the agentskills.io spec. Use when creating new skill directories, drafting procedural instructions, or optimizing metadata for discoverability. Don't use for general documentation, non-agentic library code, or README files. |
 | `skill-validator` | Validates an existing agent skill against the agentskills.io specification. Audits SKILL.md structure, metadata, file hierarchy, instruction tone, and checklist compliance, producing a pass/fail report with remediation steps. |
 | `show-me` | Helps the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. |
