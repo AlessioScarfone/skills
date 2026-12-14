@@ -34,7 +34,22 @@ Only create the subdirectories a skill actually uses.
 
 1. Create or edit `skills/<skill-name>/`.
 2. Run both validators above for that skill.
-3. Update the "Available Skills" table in `README.md` (name + short description).
+3. Update the "Available Skills" table in `README.md` (name + short description + status). A new skill starts as `experimental`, or `draft` if incomplete.
+
+## Skill Status
+
+Every skill has exactly one status in the `README.md` table, written as emoji + keyword (e.g. `🧪 experimental`). Change it only when the criteria below are met; never promote a skill to `stable` without the user's confirmation.
+
+| Status | Criteria | Allowed changes |
+|--------|----------|-----------------|
+| 📝 `draft` | Incomplete: missing steps, references, or failing validators | Anything |
+| 🧪 `experimental` | Complete, validators pass, used on few or no real tasks | Any change, including breaking ones |
+| 🚧 `beta` | Used on several real tasks without major rework | Fixes and improvements; breaking changes only if noted in the commit body |
+| ✅ `stable` | Used regularly over weeks with no substantive changes needed | Backward-compatible changes; breaking changes need a `BREAKING CHANGE:` commit footer |
+| ⚠️ `deprecated` | Replaced or no longer maintained | Only the README note; state the replacement or removal date in the description |
+
+- Promotion goes one level at a time (`experimental` → `beta` → `stable`). Demote a skill back when a rework changes its interface or output.
+- Status changes use a `docs:` commit, e.g. `docs: promote code-review to stable`.
 
 ## Commit Guidelines
 
