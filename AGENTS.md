@@ -34,7 +34,24 @@ Only create the subdirectories a skill actually uses.
 
 1. Create or edit `skills/<skill-name>/`.
 2. Run both validators above for that skill.
-3. Update the "Available Skills" table in `README.md` (name + short description + status). A new skill starts as `experimental`, or `draft` if incomplete.
+3. For a new skill, choose its category using the criteria in "Skill Category" below. If the choice is ambiguous or no category fits, ask the user before continuing.
+4. For a new skill, set its status: `experimental`, or `draft` if incomplete (see "Skill Status").
+5. Update the "Available Skills" table in `README.md` (name + category + short description + status). Insert a new row in the correct position: rows are grouped by category in the order of the "Skill Category" table (`code`, `planning`, `design`, `docs`, `agent`), then sorted alphabetically by skill name within each category. Do not append new rows at the end.
+
+## Skill Category
+
+Every skill has exactly one category in the `README.md` table, written as emoji + keyword (e.g. `💻 code`). Pick the category by what the skill produces or acts on, not by the tools it uses.
+
+| Category | Scope | Examples |
+|----------|-------|----------|
+| 💻 `code` | Writing, reviewing, and shipping code: reviews, PRs, git history | `code-review`, `pr-description` |
+| 📋 `planning` | Requirements, specs, and implementation plans | `quick-spec`, `quick-plan` |
+| 🎨 `design` | UX/UI design and prototyping | `create-ux-prototype` |
+| ✍️ `docs` | Writing, editing, and explaining for human readers | `fix-ai-writing`, `show-me` |
+| 🤖 `agent` | Tooling for agents themselves: skills, agent context files, subagents | `skill-creator`, `run-subagent` |
+
+- If a skill fits two categories, choose the one matching its main output.
+- Do not add a generic `utils` or `misc` category. If no category fits, propose a new specific one and ask the user before adding it.
 
 ## Skill Status
 
