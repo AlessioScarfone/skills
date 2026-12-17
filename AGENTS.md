@@ -28,6 +28,7 @@ Only create the subdirectories a skill actually uses.
 
 - Markdown: ATX headings, fenced code blocks with language tags, no long prose.
 - Python scripts: stdlib only, `argparse` CLI, print `SUCCESS`/`FAIL`/`WARN` lines, non-zero exit on failure (see `skills/skill-validator/scripts/validate-skill.py`).
+- JavaScript scripts: Node ≥ 18 built-ins only (no dependencies), `.mjs`, `node:util` `parseArgs` CLI, same `SUCCESS`/`FAIL`/`WARN` and exit-code rules; tests with `node:test` (see `skills/watch-mr/scripts/fetch-comments.mjs`).
 - `skills/skill-creator/scripts/validate-metadata.py` and `skills/skill-validator/scripts/validate-metadata.py` are identical copies — change both together.
 
 ## Adding or Changing a Skill
