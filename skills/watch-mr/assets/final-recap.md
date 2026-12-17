@@ -9,6 +9,11 @@ Stopped: <time> (<end time reached | merged | closed | user stop | fetch failure
 |---|---------|-------|--------|--------|
 | 1 | <url> (<author>) | actionable | fixed | <sha or uncommitted> |
 | 2 | <url> (<author>) | non-actionable | reply drafted | — |
+| 3 | <url> (<author>) | disputed | not applied, see below | — |
+
+### Disputed (your decision)
+1. <url> (<author>): <requested change>
+   - Why not applied: <reason>
 
 ### Pushes
 - <sha range pushed | none>
@@ -17,9 +22,9 @@ Stopped: <time> (<end time reached | merged | closed | user stop | fetch failure
 - <uncommitted files and the fixes they belong to>
 - <tasks not done and why>
 
-### Draft replies (not posted)
-1. <url>
-   > <text>
+### Draft comment replies (not posted)
+1. <url> (<class>)
+   > <text; for disputed comments, why the change was not applied>
 ```
 
 Then ask, for each draft reply in turn: `Post this reply to <url>?` Post only that one after an explicit yes.

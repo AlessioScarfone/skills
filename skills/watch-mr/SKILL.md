@@ -77,8 +77,9 @@ Classify every new comment, bot comments included (e.g. review bots), and print 
 
 - **Actionable**: requests a code, test or doc change in this MR.
 - **Non-actionable**: questions, discussion, praise, approvals, CI or status summaries, already-addressed points. Draft a reply where one is useful; change no code.
+- **Disputed**: requests a change, but after reading the code it points to, the main agent judges it not pertinent or disagrees (wrong premise, out of this MR's scope, would introduce a bug, contradicts project conventions). Launch no subagent, in any mode. Record the reason and draft a reply explaining it. Leave the decision to the user; if the user asks to apply it anyway, treat it as actionable.
 
-Group comments of the same `threadId`, and merge comments that ask for the same change into one task. Print one line per task: `[actionable|non-actionable] <author> <url> — <one-line summary>`.
+Group comments of the same `threadId`, and merge comments that ask for the same change into one task. Print one line per task: `[actionable|non-actionable|disputed] <author> <url> — <one-line summary>`.
 
 ## Step 6: Delegate Fixes (Sequential)
 
