@@ -35,6 +35,7 @@ npx skills add AlessioScarfone/skills --skill code-review
 | `run-subagent` | 🤖 `agent` | Runs a subagent on a specific task with a chosen model (default `Sonnet 5.5`) and optional custom agent type (`agent:<type>`), then reviews its result and reports a summary of changes and open issues. | ✅ stable |
 | `skill-creator` | 🤖 `agent` | Authors and structures professional-grade agent skills following the agentskills.io spec. Use when creating new skill directories, drafting procedural instructions, or optimizing metadata for discoverability. Don't use for general documentation, non-agentic library code, or README files. | ✅ stable |
 | `skill-validator` | 🤖 `agent` | Validates an existing agent skill against the agentskills.io specification. Audits SKILL.md structure, metadata, file hierarchy, instruction tone, and checklist compliance, producing a pass/fail report with remediation steps. | ✅ stable |
+| `karpathy-guidelines` | 🤖 `agent` | Provides behavioral guidelines to reduce common LLM coding mistakes, helping with writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria. | 🧪 `experimental` |
 
 Categories (criteria in [AGENTS.md](AGENTS.md#skill-category)):
 
