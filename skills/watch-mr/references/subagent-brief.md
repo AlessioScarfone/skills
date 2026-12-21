@@ -28,5 +28,5 @@ You are fixing one review comment on <platform> PR/MR <url> ("<title>"), branch 
 - **Explanation**: 1–3 sentences on what changed and why
 - **Suggested commit message**: one Conventional Commits line (`fix: …`, `test: …`, `refactor: …`)
 - **Gates**: each command run and PASS/FAIL (with the first failing lines)
-- **Draft reply**: a short reply to the reviewer describing the fix, or the reason for not applying it
+- **Draft reply**: 1–2 sentences on what was fixed and how, ending with the literal placeholder `<sha>` (the main agent fills in the commit hash); or the reason for not applying it. No filler such as "Good catch" or thanks.
 ```

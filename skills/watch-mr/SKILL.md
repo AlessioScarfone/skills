@@ -18,6 +18,16 @@ Poll a PR/MR for new comments, fix each actionable one through a subagent, and g
 - NEVER run the poll with `&`. Always use a tracked background Bash task (`run_in_background: true`), so it can be stopped by id.
 - Run subagents one at a time. Wait for each to finish before launching the next.
 
+## Reply Guidelines
+
+Apply to every draft reply, from the main agent and from subagents:
+
+- Keep it short: 2–3 sentences.
+- State what was fixed and how, nothing else.
+- For a fix, end with the commit hash (short sha, e.g. `Fixed in abc1234`). Drafts carry the placeholder `<sha>` until the commit exists; replace it with the real hash before showing the text for approval. Never post a reply with an unresolved `<sha>`.
+- For non-actionable and disputed comments, state only the answer or the reason; no hash.
+- No filler: no praise, thanks or openers such as "Good catch", "Great point", "You're right".
+
 ## Step 1: Parse Inputs
 
 Accept positional arguments or free text (e.g. "watch this for 2 hours every 10 min in auto with opus"). Extract:
@@ -79,13 +89,13 @@ Classify every new comment, bot comments included (e.g. review bots), and print 
 - **Non-actionable**: questions, discussion, praise, approvals, CI or status summaries, already-addressed points. Draft a reply where one is useful; change no code.
 - **Disputed**: requests a change, but after reading the code it points to, the main agent judges it not pertinent or disagrees (wrong premise, out of this MR's scope, would introduce a bug, contradicts project conventions). Launch no subagent, in any mode. Record the reason and draft a reply explaining it. Leave the decision to the user; if the user asks to apply it anyway, treat it as actionable.
 
-Group comments of the same `threadId`, and merge comments that ask for the same change into one task. Print one line per task: `[actionable|non-actionable|disputed] <author> <url> — <one-line summary>`.
+Group comments of the same `threadId`, and merge comments that ask for the same change into one task. Give each task the next session id `#1`, `#2`, `#3`, … in order of arrival. Ids run across all polls of the session, are never reused or renumbered, and cover every class. Print one line per task: `#<id> [actionable|non-actionable|disputed] <author> <url> — <one-line summary>`.
 
 ## Step 6: Delegate Fixes (Sequential)
 
 For each actionable task, in order:
 
-1. Announce: `→ Subagent <k>/<total> (<model>): <url> — <summary>`.
+1. Announce: `→ Subagent for #<id> (<model>): <url> — <summary>`.
 2. Read `references/subagent-brief.md` and fill it with the comment(s), file path, line, PR context and mode. Launch one subagent with `model`. Wait for it to finish.
 3. Review its report: check that the changed files exist in `git status` and that the gate results are stated. If the subagent failed or changed nothing, record the task as pending with the reason.
 4. Apply the mode (Step 7) before launching the next subagent.
@@ -96,13 +106,19 @@ For each actionable task, in order:
 
 1. Print the fix summary using `assets/fix-summary.md`.
 2. Leave the changes uncommitted. Later subagents work on top of them.
-3. Commit only when the user says how (e.g. "one commit", "commit 1+3, then 2"), using the suggested messages unless the user gives others. Stage only the files of the fixes named. Do not push unless asked.
+3. Act only on explicit per-id instructions, e.g. "#1: commit, push, reply", "commit #1 and #3 together" or "#2: reply only". Run just the steps requested, in this order: commit, push, reply.
+   - **commit**: use the suggested message unless the user gives another. Stage only the files of the named tasks.
+   - **push**: run `git push` once. It also publishes earlier local commits of other tasks; list them before pushing. If rejected, report it and do not retry.
+   - **reply**: replace `<sha>` in the draft with the real hash of that task's commit, show the exact text and URL, and post only after the user approves that text. A fix not yet committed cannot be replied to with a hash: say so.
+   - An id that is unknown, non-actionable (for commit/push) or already done: report it and change nothing.
+4. Never commit, push or post without such an instruction.
 
 ### `auto`
 
 1. If the gates passed: stage only the files this subagent changed and commit with its suggested message. One commit per fix.
 2. If the gates failed: do not commit. Report the failure, switch to `manual` for the rest of the session and tell the user.
 3. After the last fix of the batch, run `git push` once. If the push is rejected, report it, switch to `manual` and do not retry.
+4. Replies stay gated: the user can approve one by id (e.g. "reply to #1"), following the `reply` rule above.
 
 ## Step 8: Poll
 
@@ -123,7 +139,7 @@ Stop when the end time passes, the PR/MR is merged or closed, or the user says "
 1. On "stop": `TaskStop` the pending poll task by its id. Then confirm that no `fetch-comments.mjs` task of this session is still running.
 2. Finish the subagent in progress, if any, and apply its mode step.
 3. Print the recap using `assets/final-recap.md`.
-4. Offer to post the draft replies **one at a time**: show the exact text and the destination URL, and post only after the user approves that reply. Use the reply command from the platform reference file.
+4. Offer to post the draft replies not yet posted, **one at a time** and identified by `#<id>`: fill in each `<sha>` with the commit hash of that fix, show the exact text and the destination URL, and post only after the user approves that reply. Use the reply command from the platform reference file.
 
 ## Error Handling
 
