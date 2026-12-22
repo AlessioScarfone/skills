@@ -38,13 +38,13 @@ Accept positional arguments or free text (e.g. "watch this for 2 hours every 10 
 | `duration` | `<n><unit>`, unit `m`/`min`/`h`/`d` (also `minuti`, `ore`, `giorni`) | `30m` |
 | `interval` | same format | `5m` |
 | `mode` | `manual` or `auto` | `manual` |
-| `model` | any string | `Sonnet 5.5` |
+| `model` | any string | `Sonnet 5.6` |
 
 1. If `url` is missing or invalid, stop and tell the user what is missing.
 2. If two durations appear without labels, treat the first as `duration` and the second as `interval`.
 3. Replace an invalid `duration` or `interval` with its default and warn. If `interval` > `duration`, set `interval` = `duration` and warn.
 4. Replace an unknown `mode` with `manual` and warn.
-5. Accept any `model`. Map known names to the harness's model values (e.g. `Sonnet 5.5` → `sonnet`, `Opus` → `opus`). If the harness rejects the value at the first launch, fall back to the default and warn.
+5. Accept any `model`. Map known names to the harness's model values (e.g. `Sonnet 5.6` → `sonnet`, `Opus` → `opus`). If the harness rejects the value at the first launch, fall back to the default and warn.
 
 ## Step 2: Resolve Access and Preconditions
 
